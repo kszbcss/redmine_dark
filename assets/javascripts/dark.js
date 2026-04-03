@@ -40,26 +40,36 @@ function clickdarkmode() {
 }
 
 $(document).ready(function() {
-    console.log("dark.js");
-    var topmenu = document.getElementById("top-menu");
-    var divdark = document.createElement("div");
-    divdark.id = "dark";
-    var adivdark = document.createElement("a");
-    adivdark.innerText = "dark mode";
-    adivdark.href = "";
-    divdark.appendChild(adivdark);
-    topmenu.insertBefore(divdark, topmenu.firstChild)
-    adivdark.onclick = clickdarkmode;
+    // Add to desktop top menu - as a list item in the account menu
+    var accountUl = document.querySelector("#account ul");
+    if (accountUl) {
+        var lidark = document.createElement("li");
+        var adivdark = document.createElement("a");
+        adivdark.innerText = "Dark mode";
+        adivdark.href = "#";
+        adivdark.className = "dark-mode-toggle";
+        lidark.appendChild(adivdark);
+        accountUl.appendChild(lidark);
+        adivdark.onclick = clickdarkmode;
+    }
+
+    // Add to mobile flyout menu
     try {
         var ulmobil = document.querySelectorAll('#wrapper .js-profile-menu ul')[0];
-        var lidark = document.createElement("li");
-        var alidark = document.createElement("a");
-        alidark.innerText = "dark mode";
-        alidark.href = "";
-        lidark.appendChild(alidark);
-        ulmobil.appendChild(lidark);
-        alidark.onclick = clickdarkmode;
-    } catch (e) {}
+        if (ulmobil) {
+            var lidark = document.createElement("li");
+            var alidark = document.createElement("a");
+            alidark.innerText = "dark mode";
+            alidark.href = "#";
+            lidark.appendChild(alidark);
+            ulmobil.appendChild(lidark);
+            alidark.onclick = clickdarkmode;
+        }
+    } catch (e) {
+        // Silent fail for mobile menu
+    }
+
+    // Initialize dark mode from cookie
     let initdark = getCookie(getCookieName());
     if (initdark == "on") {
         clickdarkmode();
